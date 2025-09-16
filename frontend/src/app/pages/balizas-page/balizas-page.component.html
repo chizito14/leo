@@ -1,0 +1,31 @@
+<div class="cont-main">
+
+    <div style="display: flex; gap: 12px;">
+        <p class="title-cont">Balizas</p>
+        <button style="padding: 4px;" class="bttn">
+            Agregar Baliza
+        </button>
+    </div>
+
+    <div class="flexcol itemlist">
+        @for(item of balizas; track $index) {
+            
+            <div style="display: flex;" class="itemab-main">
+                <div class="flexcol itemab">
+                    <p style="font-size: 14px; font-weight: 700;">Baliza {{item.id}}</p>
+                    <p style="font-size: 12px; font-weight: 200;">Latitude: {{item.latitude}}</p>
+                    <p style="font-size: 12px; font-weight: 200;">Longitude: {{item.longitude}}</p>
+                </div>
+                
+                <div style="background-color: red; width: 40px; text-align: center; padding: 10px 0;">
+                    <p class="icon-ff checker" >delete</p>
+                </div>
+
+            </div>
+
+
+        }
+    </div>
+
+    
+</div>

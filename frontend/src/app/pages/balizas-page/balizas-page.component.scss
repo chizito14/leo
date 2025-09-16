@@ -1,0 +1,48 @@
+@import '../../../styles.scss';
+
+.cont-main {
+    padding: 24px;
+    width: 800px;
+}
+
+.title-cont {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.itemlist {
+    padding: 24px;
+    width: 100%;
+    row-gap: 4px;
+}
+
+.itemab-main {
+    width: 100%;
+    transition: scale 0.4s;    
+}
+
+.itemab {
+    width: 100%;
+    background-color: rgb(38, 38, 41);
+    color: white;
+    padding: 12px;
+}
+
+.itemab-main:hover {
+    scale: 1.02;
+}
+
+
+.checker {
+    cursor: pointer;
+    color: rgb(255, 255, 255);
+    transition: color 0.4s;
+}
+
+.checker:hover {
+    color: rgb(0, 0, 0);
+}
+
+.bttn {
+    cursor: pointer;
+}

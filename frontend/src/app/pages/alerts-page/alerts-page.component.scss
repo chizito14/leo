@@ -1,0 +1,53 @@
+@import '../../../styles.scss';
+
+.cont-main {
+    padding: 24px;
+    height: 100%;
+    width: 800px;
+}
+
+.title-cont {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.alertslist {
+    padding: 24px;
+    width: 100%;
+    row-gap: 2px;
+}
+
+.item-alert {
+    font-size: 14px;
+    border-radius: 2px;
+    padding: 12px;
+    height: 100px;
+    width: 100%;
+    background-color: rgb(30, 30, 32);
+    color: white;
+}
+
+.item-main {
+    display: flex;
+    transition: scale 0.4s;
+}
+
+.item-main:hover {
+    scale: 1.02;
+}
+
+.right-item {
+    height: auto;
+    width: 40px;
+}
+
+.checker {
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    transition: color 0.4s;
+
+}
+
+.checker:hover {
+    color: red;
+}

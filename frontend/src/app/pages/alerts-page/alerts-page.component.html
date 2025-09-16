@@ -1,0 +1,32 @@
+<div class="cont-main">
+    <p class="title-cont">Alertas</p>
+    
+    <div class="alertslist flexcol">
+        @for ( item of alerts; track $index ) {
+            
+            <div class="item-main">
+                <div class="item-alert">
+                    <p>{{item.status}}</p>
+                    <p>{{item.date}}</p>
+                </div>
+
+                @if ( item.status == 'Pendiente' ) {
+                    <div class="right-item" style="text-align: center; padding: 10px 0; 
+                        background-color: yellow;">
+                        <p class="icon-ff checker" style="cursor: pointer; ">check</p>
+                    </div>
+                }
+
+                @if ( item.status == 'Completada' ) {
+                    <div class="right-item" style="text-align: center; padding: 10px 0;
+                        background-color: rgb(36, 207, 6);">
+                    </div>
+                }
+
+            
+            </div>
+        }
+    </div>
+    
+
+</div>

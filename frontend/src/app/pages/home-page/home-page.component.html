@@ -1,0 +1,33 @@
+
+<div class="home-main">
+    <div class="nav-bar flexcol">
+        <div class="flexcol cursorP item-nav" (click)="goWhere('home')">
+            <p class="icon-item icon-ff" >forest</p>
+            <p class="item-text">Balizas</p>
+        </div>
+    
+        <div class="flexcol cursorP item-nav" (click)="goWhere('home/hikers')">
+            <p class="icon-item icon-ff">hiking</p>
+            <p class="item-text">Hikers</p>
+        </div>
+    
+        <div class="flexcol cursorP item-nav" (click)="goWhere('home/alerts')">
+            <p class="icon-item icon-ff">notifications</p>
+            <p class="item-text">Alertas</p>
+        </div>
+
+        <div class="flexcol cursorP item-nav" (click)="goWhere('home/dashboard')">
+            <p class="icon-item icon-ff">dashboard</p>
+            <p class="item-text">Dashboard</p>
+        </div>
+
+        <div class="flexcol cursorP item-nav" (click)="goWhere('/')">
+            <p class="icon-item icon-ff">logout</p>
+            <p class="item-text" >Salir</p>
+        </div>
+
+    </div>
+
+    <router-outlet style="margin-left: 120px;"></router-outlet>
+
+</div>

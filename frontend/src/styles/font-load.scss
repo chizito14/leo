@@ -1,0 +1,38 @@
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('../assets/fonts/InstrumentSans-Regular.ttf') format('truetype');
+    font-weight: 100;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('../assets/fonts/InstrumentSans-SemiBold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Instrument Sans';
+    src: url('../assets/fonts/InstrumentSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+$font-fam-prim: 'Instrument Sans';
+
+@mixin font-use($size, $height, $strong) {
+    font-family: $font-fam-prim;
+    font-size: $size;
+    font-weight: $strong;
+    line-height: $height;
+}
+
+.font-14-100 { @include font-use(14px, 24px, 100 ) }
+.font-14-700 { @include font-use(14px, 24px, 700 ) }
+.font-16-100 { @include font-use(16px, 28px, 100 ) }
+.font-16-700 { @include font-use(16px, 28px, 700 ) }
+.font-20-100 { @include font-use(20px, 28px, 100 ) }
+.font-24-100 { @include font-use(24px, 28px, 100 ) }
+.font-28-100 { @include font-use(28px, 34px, 100 ) }
+.font-20-700 { @include font-use(20px, 28px, 700 ) }
+.font-24-700 { @include font-use(24px, 28px, 700 ) }
+.font-28-700 { @include font-use(28px, 34px, 700 ) }
+

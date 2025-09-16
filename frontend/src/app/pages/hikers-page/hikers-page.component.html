@@ -1,0 +1,36 @@
+<div class="cont-main">
+    <p class="title-cont">Hikers</p>
+
+    <div class="alertslist flexcol">
+        @for ( item of hikers; track $index ) {
+            
+            <div class="item-main">
+                <div class="item-alert flexcol">
+                    <p style="font-size: 14px;">{{item.firstName}} {{item.lastName}}</p>
+                    <p>{{item.email}}</p>
+                    <p>Tipo de Sangre: {{item.tipoSangre}}</p>
+                    <p>Edad: {{item.age}}</p>
+                    
+                    <p>Condiciones: {{item.condiciones}}</p>
+                    <p>Alergias: {{item.alergias}}</p>
+                    <p>Medicamentos: {{item.medicamentos}}</p>
+                    
+                    <div style="background-color: rgb(238, 255, 0); color: black; padding: 8px; border-radius: 6px;">
+                        <p style="font-weight: 700;">Contacto A</p>
+                        <p>{{item.nameEmergencyA}} - {{item.numberEmergencyA}}</p>
+                    </div>
+                    <div style="background-color: rgb(238, 255, 0); color: black; padding: 8px; border-radius: 6px;">
+                        <p style="font-weight: 700;">Contacto B</p>
+                        <p>{{item.nameEmergencyB}} - {{item.numberEmergencyB}}</p>
+                    </div>
+                    
+
+                </div>
+                <div class="right-item">
+
+                </div>
+            </div>
+        }
+    </div>
+    
+</div>
