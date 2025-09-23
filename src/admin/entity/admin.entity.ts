@@ -1,11 +1,11 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm'; 
+import { Entity, Column, PrimaryGeneratedColumn, PrimaryColumn } from 'typeorm'; 
 
 // TABLA DE BASE DE DATOS QUE DEBE CREAR TYPEORM
 @Entity()
 export class Admin {
 
-  @PrimaryGeneratedColumn()
-  id: number;
+  @PrimaryColumn()
+  id: string;
 
   @Column()
   firstName: string;

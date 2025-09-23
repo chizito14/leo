@@ -1,32 +1,33 @@
-import { Body, Controller, Delete, Get, Logger, Param, ParseIntPipe, Post, Query } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Logger, Param, ParseIntPipe, Post, Query, UseGuards } from "@nestjs/common";
 import { Baliza } from "../entity/baliza.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { CreateBaliza } from "../dto/create-baliza.entry";
+import { JwtAuthGuard } from "src/admin/auth/jwt-auth";
+import { v4 } from "uuid";
 
 @Controller('baliza')
 export class BalizaController {
 
     private logger = new Logger('BALIZA-CONTROLLER')    
-
+    
     constructor(
         @InjectRepository(Baliza)
         private balizaRepo: Repository<Baliza>,
     ) {}
 
-    @Post('status')
-    async createStatus(  ) {
-        this.logger.log('CREATE-STATUS-ROUTE: ')
-    }
-
     @Post('create')
+    @UseGuards(JwtAuthGuard)
     async createBaliza(@Body() entry: CreateBaliza ) {
         this.logger.log('CREATE-BALIZA-ROUTE: ')
-        const result = await this.balizaRepo.save(entry)
-        return result.id 
+        await this.balizaRepo.save({
+            id: v4(),
+            ...entry
+        })
     }
 
     @Get('find-many')
+    @UseGuards(JwtAuthGuard)
     async findMany( @Query() entry: { page?: string, perPage?: string } ) {
         this.logger.log('FINDMANY-BALIZA-ROUTE: ')
         let page = 1
@@ -40,16 +41,17 @@ export class BalizaController {
     }
 
     @Get('find-one/:id')
-    async findOne( @Param('id', ParseIntPipe) id: number ) {
+    @UseGuards(JwtAuthGuard)
+    async findOne( @Param('id') id: string  ) {
         this.logger.log('FINDONE-BALIZA-ROUTE: ')
         const result = await this.balizaRepo.findOneBy({id: id})
         return result
     }
 
     @Delete('delete/:id')
-        async deleteBaliza( @Param('id', ParseIntPipe) id: number ) {
-            this.logger.log('DELETE-ROUTE: ')
-            const result = await this.balizaRepo.delete({id: id})
-            return result
-        }
+    @UseGuards(JwtAuthGuard)
+    async deleteBaliza( @Param('id') id: string ) {
+        this.logger.log('DELETE-ROUTE: ')
+        await this.balizaRepo.delete({id: id})
+    }
 }

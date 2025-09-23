@@ -1,54 +1,38 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
-
+import { Column, Entity, PrimaryColumn} from "typeorm"
 
 @Entity()
 export class Hiker {
 
-  @PrimaryGeneratedColumn()
-  id: number;
-
+  @PrimaryColumn()
+  id: string
   @Column()
-  firstName: string;
-
+  firstName: string
   @Column()
-  lastName: string;
-
+  lastName: string
   @Column()
-  email: string;
-
+  email: string
   @Column()
-  password: string;
-
+  password: string
   @Column()
-  age: number;
-
+  age: number
   @Column()
-  weight: number;
-
+  weight: number
   @Column()
-  height: number;
-
+  height: number
   @Column()
-  nameEmergencyA: string;
-
+  nameEmergencyA: string
   @Column()
-  numberEmergencyA: string;
-
+  numberEmergencyA: string
   @Column()
-  nameEmergencyB: string;
-
+  nameEmergencyB: string
   @Column()
-  numberEmergencyB: string;
-
+  numberEmergencyB: string
   @Column()
-  condiciones: string;
-
+  condiciones: string
   @Column()
-  alergias: string;
-
+  alergias: string
   @Column()
-  medicamentos: string;
-
+  medicamentos: string
   @Column()
   tipoSangre: string;
     

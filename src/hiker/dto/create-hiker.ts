@@ -14,5 +14,4 @@ export class CreateHikerEntry {
     alergias: string
     medicamentos: string
     tipoSangre: string
-
 }

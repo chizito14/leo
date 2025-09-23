@@ -1,29 +1,40 @@
-import { Body, Controller, Get, Logger, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Get, Logger, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from "@nestjs/common";
 import { Panic } from "../entity/panic.entity";
 import { InjectRepository } from "@nestjs/typeorm";
-import { Baliza } from "src/baliza/entity/baliza.entity";
 import { Repository } from "typeorm";
 import { CreateAlertEntry } from "../dto/create-alert";
-import { UpdateAlertEntry } from "../dto/updatealert";
+import { UpdateAlertEntry } from "../dto/update-alert";
+import { JwtAuthGuard } from "src/admin/auth/jwt-auth";
+import { v4 } from "uuid";
+import { WsGateway } from "src/websockets/ws.gateway";
 
 @Controller('panic')
 export class PanicController {
 
     constructor(
+        private readonly gateway: WsGateway,
         @InjectRepository(Panic)
         private panicRepo: Repository<Panic>,
-        ) {}
+    ) {}
 
     private logger = new Logger('PANIC-CONTROLLER') 
 
     @Post('create')
     async createAlert( @Body() entry: CreateAlertEntry ) {
         this.logger.log('CREATE-ROUTE: ')  
-        const result = await this.panicRepo.save(entry)
-        return result.id     
+        const id = v4()
+        await this.panicRepo.save({
+            id: id,
+            status: 'Sin Atender', // SIN ATENDER
+            date: entry.date,
+            balizaId: entry.balizaId,
+            hikerId: entry.hikerId ?? 'not-registered'
+        })
+        await this.gateway.sendPanic( entry.balizaId, id )
     }
 
-    @Get('findmany')
+    @Get('find-many')
+    @UseGuards(JwtAuthGuard)
     async getManyPanico (@Query() entry: { page?: string, perPage?: string } ) {
         this.logger.log('FINDMANY-ROUTE: ')
         let page = 1
@@ -36,19 +47,14 @@ export class PanicController {
         return result
     }
 
-    @Get('findone/:id')
-    async getOnePanico ( @Param('id', ParseIntPipe) id: number ) {
-        this.logger.log('FINDONE-ROUTE: ')
-        const result = await this.panicRepo.findOneBy({id: id})
-        return result
-    }
-
     @Patch('update')
-    async updatePanico( @Body() entry: UpdateAlertEntry){
+    @UseGuards(JwtAuthGuard)
+    async updatePanico( @Body() entry: UpdateAlertEntry ){
         this.logger.log('UPDATE-ROUTE')
-        await this.panicRepo.update({ id: parseInt(entry.id), }, {
-            status: entry.status
-        })
+        const panic = await this.panicRepo.findOneBy({id: entry.id})
+        if (!panic) return new BadRequestException('Alerta no registrada') 
+        panic.status = entry.status
+        await this.panicRepo.save(panic)
     }
 
 }
